@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <main class="app">
+    <!-- 1. Gift -->
+    <section class="screen active" id="giftScreen">
+      <div class="card">
+        <div class="tiny">✨ Something special just for you ✨</div>
+        <h1>A Surprise Awaits You... 🎁</h1>
+        <p>I've made a little something for you.</p>
+        <button class="gift" onclick="openGift()">🎁</button>
+        <p class="hint">Tap the gift to open 💗</p>
+      </div>
+    </section>
+
+    <!-- 2. PIN -->
+    <section class="screen" id="pinScreen">
+      <div class="card">
+        <div class="lock">🔐</div>
+        <h1>Birthday Surprise</h1>
+        <p>Enter the secret code 💕</p>
+        <div id="pinDots" class="pin-dots">○ ○ ○ ○</div>
+        <div class="keypad">
+          <button onclick="key(1)">1</button><button onclick="key(2)">2</button><button onclick="key(3)">3</button>
+          <button onclick="key(4)">4</button><button onclick="key(5)">5</button><button onclick="key(6)">6</button>
+          <button onclick="key(7)">7</button><button onclick="key(8)">8</button><button onclick="key(9)">9</button>
+          <span></span><button onclick="key(0)">0</button><button onclick="backspace()">⌫</button>
+        </div>
+        <p class="small">Hint: her birthday (DDMM)</p>
+      </div>
+    </section>
+
+    <!-- 3. Message -->
+    <section class="screen" id="messageScreen">
+      <div class="card">
+        <div class="emoji-circle">🧸</div>
+        <h1>There's something special<br> I want to tell you...</h1>
+        <p>That's why I made something special just for you. 💗</p>
+        <button onclick="show('memoryScreen')">Continue ✨</button>
+      </div>
+    </section>
+
+    <!-- 4. Memories -->
+    <section class="screen" id="memoryScreen">
+      <div class="card wide">
+        <h1>Cute Memories 💕</h1>
+        <p>Some moments are too precious to forget...</p>
+        <div class="polaroid">
+          <img id="memoryImage" src="photos/photo1.jpg" alt="Memory">
+          <div id="memoryCaption">A beautiful memory ✨</div>
+        </div>
+        <div class="dots" id="memoryDots"></div>
+        <button onclick="nextMemory()">Next Surprise 🎁</button>
+      </div>
+    </section>
+
+    <!-- 5. Balloons -->
+    <section class="screen" id="wishScreen">
+      <div class="card wide">
+        <h1>Pop the Wishes 🎈</h1>
+        <p>Tap each balloon to reveal a little wish 💗</p>
+        <div class="balloons" id="balloons"></div>
+        <div class="wish-box" id="wishBox">Tap a balloon ✨</div>
+        <button id="wishNext" class="hidden" onclick="show('finalScreen')">One Last Surprise 🎁</button>
+      </div>
+    </section>
+
+    <!-- 6. Final -->
+    <section class="screen" id="finalScreen">
+      <div class="card final-card">
+        <div class="cake">🎂</div>
+        <h1>Happy Birthday! 💗</h1>
+        <p class="big">To one of the most amazing people I've met...</p>
+        <p>
+          I hope this year brings you lots of happiness, beautiful memories,
+          endless smiles and everything you've been wishing for.
+        </p>
+        <p>
+          Thank you for being such a wonderful friend. Stay the same
+          crazy, kind and beautiful person you are. 🫶✨
+        </p>
+        <div class="signature">— From your friend 💕</div>
+        <button onclick="replay()">Replay ✨</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="music" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

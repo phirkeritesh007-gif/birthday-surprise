@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+:root{
+  --pink:#ff6fae;
+  --pink2:#ffb4d5;
+  --deep:#160c19;
+  --card:rgba(44,18,42,.82);
+}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif}
+body{
+  overflow:hidden;color:white;
+  background:
+    radial-gradient(circle at 50% 15%,rgba(255,111,174,.20),transparent 35%),
+    radial-gradient(circle at 15% 80%,rgba(255,170,210,.10),transparent 30%),
+    linear-gradient(145deg,#110812,#291225 55%,#120912);
+}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;font-size:18px;opacity:.75;animation:float 7s linear infinite}
+@keyframes float{0%{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-15vh) rotate(35deg);opacity:0}}
+.app{height:100%;position:relative}
+.screen{
+  display:none;height:100%;width:100%;
+  align-items:center;justify-content:center;padding:20px;
+  animation:fade .55s ease;
+}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.card{
+  width:min(92vw,620px);max-height:92vh;overflow:auto;text-align:center;
+  padding:38px 25px;border:1px solid rgba(255,180,213,.22);
+  border-radius:28px;background:var(--card);
+  box-shadow:0 20px 70px rgba(0,0,0,.45),0 0 45px rgba(255,80,160,.10);
+  backdrop-filter:blur(12px);
+}
+.wide{width:min(94vw,720px)}
+h1{font-size:clamp(28px,6vw,46px);margin:12px 0;color:#ffd1e4}
+p{font-size:17px;line-height:1.65;color:#f7dce8}
+.tiny,.hint,.small{font-size:13px;color:#e8aeca}
+button{
+  border:1px solid rgba(255,190,220,.5);background:linear-gradient(135deg,#ff5fa7,#bd4c91);
+  color:white;font-size:16px;font-weight:bold;border-radius:999px;padding:14px 28px;
+  cursor:pointer;box-shadow:0 8px 25px rgba(255,70,160,.25);transition:.2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.gift{font-size:85px;padding:10px 25px;background:transparent;border:0;box-shadow:none;animation:bounce 1.4s infinite}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(3deg)}}
+.lock,.emoji-circle{font-size:48px}
+.pin-dots{font-size:30px;letter-spacing:8px;margin:20px;color:#ff9ac4}
+.keypad{width:min(280px,90%);margin:0 auto 15px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keypad button{padding:15px;font-size:18px;background:rgba(255,255,255,.08)}
+.polaroid{width:min(330px,90%);margin:20px auto;padding:12px 12px 22px;background:#fff;color:#5b3a4b;transform:rotate(-1deg);box-shadow:0 15px 40px #0007}
+.polaroid img{display:block;width:100%;height:310px;object-fit:cover;background:#eee}
+.polaroid div{font-family:cursive;font-size:16px;margin-top:14px}
+.dots{margin:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#74435f;margin:4px}
+.dot.on{background:#ff8dbb}
+.balloons{min-height:280px;display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px}
+.balloon{width:65px;height:82px;border-radius:50% 50% 48% 48%;border:0;padding:0;background:linear-gradient(145deg,#ffd16c,#ff639e);position:relative;box-shadow:inset -9px -8px 15px #0002;animation:sway 2s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-38px;left:50%;height:42px;border-left:1px solid #ddd;transform:translateX(-50%)}
+.balloon.popped{visibility:hidden;animation:none}
+@keyframes sway{50%{transform:translateY(-8px) rotate(3deg)}}
+.wish-box{min-height:58px;display:flex;align-items:center;justify-content:center;padding:15px;margin:5px auto 18px;width:min(520px,95%);border-radius:16px;background:rgba(255,105,170,.08);color:#ffd5e5}
+.hidden{display:none}
+.cake{font-size:75px}
+.final-card{background:linear-gradient(160deg,rgba(55,17,46,.92),rgba(28,11,28,.94))}
+.big{font-size:20px;color:#ffd2e5}
+.signature{font-family:cursive;font-size:24px;color:#ff9fc6;margin:25px}
+.music-btn{position:fixed;right:16px;bottom:16px;width:48px;height:48px;padding:0;font-size:20px;z-index:10;background:rgba(255,100,170,.25)}
+@media(max-width:500px){
+  .card{padding:28px 17px;border-radius:22px}
+  .polaroid img{height:250px}
+  .balloon{width:56px;height:72px}
+}
